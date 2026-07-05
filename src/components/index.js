@@ -11,6 +11,7 @@ import PostForm from "./post-form/PostForm";
 import Login from "./Login";
 import Signup from "./Signup";
 import PostCard from "./PostCard";
+import AuthLayout from "./AuthLayout";
 
 export {
   Footer,
@@ -26,4 +27,5 @@ export {
   Login,
   Signup,
   PostCard,
+  AuthLayout,
 };
