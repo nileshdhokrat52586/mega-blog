@@ -4,12 +4,21 @@ import { useDispatch } from "react-redux";
 import authService from "./appwrite/auth";
 import { login, logout } from "./store/authSlice";
 import { Footer, Header } from "./components";
+import { Outlet } from "react-router-dom";
 
 function App() {
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
 
   useEffect(() => {
+    console.log(
+      import.meta.env.VITE_APPWRITE_URL,
+      import.meta.env.VITE_APPWRITE_PROJECT_ID,
+      import.meta.env.VITE_APPWRITE_DATABASE_ID,
+      import.meta.env.VITE_APPWRITE_COLLECTION_ID,
+      import.meta.env.VITE_APPWRITE_BUCKET_ID,
+    );
+
     authService
       .getCurrentUser()
       .then((userData) => {
@@ -20,17 +29,20 @@ function App() {
         }
       })
       .finally(() => setLoading(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return !loading ? (
-    <div className="min-h-screen flex flex-wrap content-between bg-gray-400 text-white">
-      <Header />
-      test
-      <Footer />
+    <div className="min-h-screen flex flex-wrap content-between bg-gray-400">
+      <div className="w-full block">
+        <Header />
+        <main>
+          TODO: <Outlet />
+        </main>
+        <Footer />
+      </div>
     </div>
   ) : (
-    <>true</>
+    <h1>hello</h1>
   );
 }
 

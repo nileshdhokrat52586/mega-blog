@@ -1,14 +1,14 @@
-import React, { useEffect, useState } from "react";
-import appwriteSerivce from "../appwrite/config";
+import { useEffect, useState } from "react";
+import appwriteService from "../appwrite/config";
 import { Container, PostCard } from "../components";
 
-export default function Home() {
+function Home() {
   const [posts, setPosts] = useState([]);
 
   useEffect(() => {
-    appwriteSerivce.getPosts().then((posts) => {
+    appwriteService.getPosts().then((posts) => {
       if (posts) {
-        setPosts(posts);
+        setPosts(posts.documents);
       }
     });
   }, []);
@@ -29,7 +29,7 @@ export default function Home() {
     );
   }
   return (
-    <div>
+    <div className="w-full py-8">
       <Container>
         <div className="flex flex-wrap">
           {posts.map((post) => (
@@ -42,3 +42,5 @@ export default function Home() {
     </div>
   );
 }
+
+export default Home;
